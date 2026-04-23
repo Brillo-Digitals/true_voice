@@ -56,6 +56,14 @@ class SocialButtons extends StatelessWidget {
     _launchSocial(context, "https://www.facebook.com/$profileId");
   }
 
+  void _openLinkedIn(BuildContext context, String profileId) {
+    _launchSocial(context, "https://www.linkedin.com/in/$profileId");
+  }
+
+  void _openGitHub(BuildContext context, String profileId) {
+    _launchSocial(context, "https://github.com/$profileId");
+  }
+
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -92,6 +100,20 @@ class SocialButtons extends StatelessWidget {
             color: isOneColor ? color : Colors.black,
           ),
           onPressed: () => _openTikTok(context, "brillo_digitals"),
+        ),
+        IconButton(
+          icon: FaIcon(
+            FontAwesomeIcons.linkedin,
+            color: isOneColor ? color : const Color(0xFF0A66C2),
+          ),
+          onPressed: () => _openLinkedIn(context, "brillodigitals"),
+        ),
+        IconButton(
+          icon: FaIcon(
+            FontAwesomeIcons.github,
+            color: isOneColor ? color : Colors.black,
+          ),
+          onPressed: () => _openGitHub(context, "Brillo-Digitals"),
         ),
       ],
     );
